@@ -11,6 +11,7 @@ function p(x){
   const e=d=>{let n=d<4?e(d+1):v();while(t[i]&&P[d].includes(t[i][5]))n=['b',t[i++][5],n,e(d+1)];return n;};
   const q=()=>{
     const s=t[i++];
+    if(!s)return['l','#VALUE!'];
     if(s[1])return['l',+s[1]];
     if(s[2])return['l',s[2].slice(1,-1).replaceAll('""','"')];
     if(s[3]){
@@ -20,7 +21,7 @@ function p(x){
     if(s[4]){
       const w=s[4].toUpperCase(),y=[];
       if(!o('('))return w=='TRUE'?['l',true]:w=='FALSE'?['l',false]:['m'];
-      for(i++;!o(')');o(',')&&i++)y.push(e(0));
+      for(i++;t[i]&&!o(')');o(',')&&i++)y.push(e(0));
       i++;
       return['f',w,y];
     }
@@ -163,6 +164,7 @@ function W(x){
     return Number.isNaN(d)?'#NUM!':f(d);
   };
   function e(z){
+    if(!z)return'#VALUE!';
     switch(z[0]){
       case'l':return z[1];
       case'm':return'#NAME?';
